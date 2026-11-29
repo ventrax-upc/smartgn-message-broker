@@ -22,10 +22,11 @@ public class MqttEventPublisher {
     public MqttEventPublisher(
             @Value("${mqtt.broker.host:localhost}") String host,
             @Value("${mqtt.broker.port:1883}") int port,
+            @Value("${mqtt.broker.tls:false}") boolean tls,
             @Value("${mqtt.broker.username:broker-service}") String username,
             @Value("${mqtt.broker.password:}") String password,
             @Value("${mqtt.broker.timeout-seconds:5}") int timeoutSeconds) {
-        this.brokerUrl = "tcp://" + host + ":" + port;
+        this.brokerUrl = (tls ? "ssl://" : "tcp://") + host + ":" + port;
         this.username = username;
         this.password = password;
         this.timeoutSeconds = timeoutSeconds;
@@ -40,6 +41,7 @@ public class MqttEventPublisher {
                     new MemoryPersistence());
             var options = new MqttConnectionOptions();
             options.setCleanStart(true);
+            options.setHttpsHostnameVerificationEnabled(true);
             options.setUserName(username);
             options.setPassword(password.getBytes(StandardCharsets.UTF_8));
             client.connect(options).waitForCompletion(TimeUnit.SECONDS.toMillis(timeoutSeconds));

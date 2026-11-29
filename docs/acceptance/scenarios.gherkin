@@ -1,12 +1,16 @@
-# Source: Ventrax AV4 report. Acceptance specification; execution is verified separately.
-Feature: MQTT access and SmartGN dashboard
+Feature: MQTT device authorization and message transport
 
   Scenario: Authorize a device to publish telemetry
     Given a device has a valid identifier and association version
     When an internal service requests MQTT authorization
     Then the broker creates its credentials and allowed telemetry topic
 
-  Scenario: Display the authenticated dashboard
-    Given a user has signed in with a valid session
-    When the user opens the SmartGN dashboard
-    Then the application displays the summary allowed for the user role
+  Scenario: Reject publication to an unauthorized topic
+    Given a device has valid MQTT credentials
+    When the device attempts to publish to a topic outside its authorization
+    Then the broker rejects the publication
+
+  Scenario: Revoke device authorization
+    Given a device is authorized to publish telemetry
+    When its MQTT authorization is revoked
+    Then the broker prevents subsequent unauthorized publications
