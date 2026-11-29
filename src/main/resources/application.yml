@@ -22,6 +22,7 @@ mqtt:
     protocol: MQTT 5.0
     host: ${MQTT_BROKER_HOST:localhost}
     port: ${MQTT_BROKER_PORT:1883}
+    tls: ${MQTT_BROKER_TLS:false}
     username: ${MQTT_USERNAME:broker-service}
     password: ${MQTT_BROKER_PASSWORD:}
     client-id: ${MQTT_CLIENT_ID:smartgn-message-broker}
